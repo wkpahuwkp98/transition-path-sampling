@@ -87,7 +87,7 @@
 
 ```math
 \frac{2\ {\rm ps}}{100\times1000\ {\rm ps}}=2\times10^{-5}.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 更糟糕的是，如果每隔 5 ps 才保存一帧，可能刚好看到一帧 A 和下一帧 B，中间的结构完全漏掉。这里有两个不同的问题。一个是要算多久才看得到一次事件，另一个是事件发生以后怎样把它记录下来。
@@ -101,7 +101,7 @@
 ```math
 x=(\mathbf R,\mathbf p),\qquad
 H(x)=\sum_i\frac{\mathbf p_i^2}{2m_i}+U(\mathbf R).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 对于确定性的牛顿动力学，给定 $x$ 和力学方程，就能确定以后的运动。对于 Langevin 动力学，给定 $x$ 可以确定下一步的概率分布，实际走到哪里还与随机数有关。若有恒温器、恒压器及其内部动量，完整状态可能还要包括这些变量。
@@ -114,14 +114,14 @@ H(x)=\sum_i\frac{\mathbf p_i^2}{2m_i}+U(\mathbf R).
 
 ```math
 U(r)=a(r^2-1)^2,\quad a>0 .
-\tag{3}
+\qquad\text{(3)}
 ```
 
 在 $r=\pm1$ 处有两个极小值， $r=0$ 为中间的极大值。定义
 
 ```math
 A=\{r\le -0.8\},\qquad B=\{r\ge0.8\}.
-\tag{4}
+\qquad\text{(4)}
 ```
 
 $r=-0.1$ 和 $r=0.1$ 都还没有进入任何一个稳定态。保留这个中间区域很重要。若直接用 $r\lt 0$ 和 $r\gt 0$ 判态，原子在零点附近振动几次就会被记为多次反应。
@@ -130,7 +130,7 @@ $r=-0.1$ 和 $r=0.1$ 都还没有进入任何一个稳定态。保留这个中�
 
 ```math
 I_A(x)=\begin{cases}1,&x\in A,\\0,&x\notin A.\end{cases}
-\tag{5}
+\qquad\text{(5)}
 ```
 
 例如五个位置为 (−1,−0.7,0.2,0.85,0.6)，则 $`I_A=(1,0,0,0,0)`$， $`I_B=(0,0,0,1,0)`$。第一次到达 B 的是下标 3。若特别要求连续两帧都在 B，则这段数据还不能判为承诺到 B。两种判据给出不同的统计对象。
@@ -141,7 +141,7 @@ I_A(x)=\begin{cases}1,&x\in A,\\0,&x\notin A.\end{cases}
 
 ```math
 \omega=(x_0,x_1,\ldots,x_L),\qquad t_{\rm path}=L\Delta t.
-\tag{6}
+\qquad\text{(6)}
 ```
 
 例如步长 1 fs，从第 0 步一直记录到第 1000 步，共 1001 帧，实际时长为 1 ps。下面两类路径要事先区分。
@@ -159,7 +159,7 @@ I_A(x)=\begin{cases}1,&x\in A,\\0,&x\notin A.\end{cases}
 
 ```math
 P(R_0,R_1)=P(R_0)P(R_1\mid R_0).
-\tag{7}
+\qquad\text{(7)}
 ```
 
 若第一步抽到红球的概率为 0.3，抽到红球以后下一次还是红球的概率为 0.8，联合概率就是 0.24。推广到多步，
@@ -167,14 +167,14 @@ P(R_0,R_1)=P(R_0)P(R_1\mid R_0).
 ```math
 P(x_0,\ldots,x_L)=\rho_0(x_0)\prod_{i=0}^{L-1}
 P(x_{i+1}\mid x_0,\ldots,x_i).
-\tag{8}
+\qquad\text{(8)}
 ```
 
 如果知道 $`x_i`$ 后，再给出更早的状态不会改变 $`x_{i+1}`$ 的条件分布，就称这个过程具有 Markov 性。于是
 
 ```math
 \mathcal P(\omega)=\rho_0(x_0)\prod_{i=0}^{L-1}K(x_{i+1}\mid x_i).
-\tag{9}
+\qquad\text{(9)}
 ```
 
 这里的 Markov 性依赖于保留了哪些变量。只知道原子位置时，上一帧位置可以帮助估计速度，因此只取位置的序列一般没有这个性质。对连续变量，式（9）应理解为路径密度或相应的转移测度，确定性动力学可以用集中在运动方程解上的 δ 分布表示。
@@ -189,7 +189,7 @@ P=\begin{pmatrix}
 0.2&0.6&0.2\\[2pt]
 0&0.2&0.8
 \end{pmatrix},\qquad P_{ij}=K(j\mid i).
-\tag{10}
+\qquad\text{(10)}
 ```
 
 例如从 1 出发，下一步有 60% 的机会停留在 1，向左或向右的概率各为 20%。每一行加起来为 1。均匀初始分布 $\rho=(1/3,1/3,1/3)$ 满足 $\rho P=\rho$，任意时刻随机看一眼，三种状态的边缘概率都是 1/3。这就是平稳分布。
@@ -198,7 +198,7 @@ P=\begin{pmatrix}
 
 ```math
 \mathcal P(00122)=\frac13(0.8)(0.2)(0.2)(0.8)=0.0085333\ldots .
-\tag{11}
+\qquad\text{(11)}
 ```
 
 路径 01012 的权重为 $(1/3)(0.2)^4$。两条路径端点相同，前一条却比后一条常见 16 倍。若把所有成功的不同序列各留一次，它们的相对权重就被改掉了。
@@ -211,7 +211,7 @@ P=\begin{pmatrix}
 \Pi_{AB}(\omega)=
 \frac{I_A(x_0)\mathcal P(\omega)I_B(x_L)}{Z_{AB}},
 \quad Z_{AB}=\sum_\omega I_A(x_0)\mathcal P(\omega)I_B(x_L).
-\tag{12}
+\qquad\text{(12)}
 ```
 
 $`Z_{AB}`$ 就是从平稳系综抽一条四步轨迹，起于 A 且终于 B 的概率。只枚举三个中间位置，一共有 $3^3=27$ 种候选。其中包括 00222 这种需要一步从 0 跳到 2 的序列。由式（10）可知它的权重为零。
@@ -235,7 +235,7 @@ $`Z_{AB}`$ 就是从平稳系综抽一条四步轨迹，起于 A 且终于 B 的
 
 ```math
 \langle A\rangle_{AB}=\sum_\omega A[\omega]\Pi_{AB}(\omega).
-\tag{13}
+\qquad\text{(13)}
 ```
 
 例如问“到过 B 后是否又走回了中间区域”，表里只有 01212 满足，其概率为 0.01205。问“中间三帧全部为 1”，只有 01112 满足，概率为 0.10843。若改成“任一帧为 1”，所有路径都满足，结果为 1。
@@ -263,7 +263,7 @@ $`Z_{AB}`$ 就是从平稳系综抽一条四步轨迹，起于 A 且终于 B 的
 ```math
 \Pi(\omega)G(\omega'\mid\omega)a(\omega'\mid\omega)
 =\Pi(\omega')G(\omega\mid\omega')a(\omega\mid\omega').
-\tag{14}
+\qquad\text{(14)}
 ```
 
 该条件叫详细平衡，是确保目标分布平稳的一种充分条件。将接受率放到等式同一侧，得到比值
@@ -271,14 +271,14 @@ $`Z_{AB}`$ 就是从平稳系综抽一条四步轨迹，起于 A 且终于 B 的
 ```math
 R=\frac{\Pi(\omega')G(\omega\mid\omega')}
 {\Pi(\omega)G(\omega'\mid\omega)}.
-\tag{15}
+\qquad\text{(15)}
 ```
 
 取正向接受率为 $\min(1,R)$，反向为 $\min(1,1/R)$，二者之比恰好是 $R$。所以可以使用
 
 ```math
 a(\omega'\mid\omega)=\min(1,R).
-\tag{16}
+\qquad\text{(16)}
 ```
 
 归一化常数 $`Z_{AB}`$ 会被约去。候选路径不满足端点时，分子直接为 0。若某种变动只能从旧到新，反向提议概率为 0，即使端点正确也不能用这个规则接受它。
@@ -309,14 +309,14 @@ a(\omega'\mid\omega)=\min(1,R).
 
 ```math
 \rho(x)K(y\mid x)=\rho(y)K^-(x\mid y).
-\tag{17}
+\qquad\text{(17)}
 ```
 
 这是条件概率公式，因而
 
 ```math
 K^-(x\mid y)=\frac{\rho(x)K(y\mid x)}{\rho(y)} .
-\tag{18}
+\qquad\text{(18)}
 ```
 
 举例考虑一个不对称的两态过程， $K(B\mid A)=0.1$， $K(A\mid B)=0.4$，平稳分布为 (0.8,0.2)。已知现在在 B，前一步来自 A 的概率为 $0.8\times0.1/0.2=0.4$。可见不能简单地把 A 到 B 的 0.1 当成所求概率。
@@ -328,7 +328,7 @@ K^-(x\mid y)=\frac{\rho(x)K(y\mid x)}{\rho(y)} .
 \rho(x_j)
 \underbrace{\prod_{i=0}^{j-1}K^-(x_i\mid x_{i+1})}_{B_j(\omega)}
 \underbrace{\prod_{i=j}^{L-1}K(x_{i+1}\mid x_i)}_{F_j(\omega)}.
-\tag{19}
+\qquad\text{(19)}
 ```
 
 这里 $`B_j,F_j`$ 只是 backward 和 forward 两段的条件概率。给定连接两段的**完整状态**，过去和未来就可以按各自的条件分布抽取。若只保留位置，动量是两段共有的信息，不能把这一步原样照搬。
@@ -340,7 +340,7 @@ K^-(x\mid y)=\frac{\rho(x)K(y\mid x)}{\rho(y)} .
 ```math
 \dot{\widetilde{\mathbf R}}(t)=-\dot{\mathbf R}(-t),\qquad
 \ddot{\widetilde{\mathbf R}}(t)=\ddot{\mathbf R}(-t).
-\tag{20}
+\qquad\text{(20)}
 ```
 
 若力只依赖位置，代入原来的牛顿方程后等式仍成立。于是反向运动可由同一位置和相反速度起步，再用正的时间步积分。用时间反演算符写作
@@ -348,14 +348,14 @@ K^-(x\mid y)=\frac{\rho(x)K(y\mid x)}{\rho(y)} .
 ```math
 \Theta(\mathbf R,\mathbf p)=(\mathbf R,-\mathbf p),\qquad
 \Phi_{-t}=\Theta\Phi_t\Theta ,
-\tag{21}
+\qquad\text{(21)}
 ```
 
 其中 $`\Phi_t`$ 表示把状态推进时间 $t$。对于满足广义详细平衡、平稳分布在时间反演下不变的平衡随机动力学，反向核可以通过相应的时间反演得到，
 
 ```math
 K^-(x\mid y)=K(\Theta x\mid\Theta y).
-\tag{22}
+\qquad\text{(22)}
 ```
 
 > **注意**　式（22）有条件。随时间持续加高斯的 MetaD、外加驱动、非平衡热流等一般不能照此处理。Langevin 模拟也不能靠把摩擦项机械地改成负摩擦来生成正确的过去。平衡随机反向采样和精确重放同一条噪声历史是两个目的。
@@ -367,7 +367,7 @@ K^-(x\mid y)=K(\Theta x\mid\Theta y).
 ```math
 G_j(\omega'\mid\omega)=p(j\mid\omega)
 M(x'_j\mid x_j)B_j(\omega')F_j(\omega').
-\tag{23}
+\qquad\text{(23)}
 ```
 
 为便于理解，把选中的 $j$ 当成这次提议的一部分，逆向使用对应的同一个 $j$。旧路径已经满足端点限制，令 $`\chi(\omega')=I_A(x'_0)I_B(x'_L)`$，将式（19）、（23）代入式（15），
@@ -381,7 +381,7 @@ R=&\ \chi(\omega')
 \frac{p(j\mid\omega')M(x_j\mid x'_j)B_j(\omega)F_j(\omega)}
 {p(j\mid\omega)M(x'_j\mid x_j)B_j(\omega')F_j(\omega')}.
 \end{aligned}
-\tag{24}
+\qquad\text{(24)}
 ```
 
 前后两段的动力学概率成对约掉，只剩
@@ -389,7 +389,7 @@ R=&\ \chi(\omega')
 ```math
 \boxed{R=\chi(\omega')\frac{p(j\mid\omega')}{p(j\mid\omega)}
 \frac{\rho(x'_j)M(x_j\mid x'_j)}{\rho(x_j)M(x'_j\mid x_j)}} .
-\tag{25}
+\qquad\text{(25)}
 ```
 
 如果等长路径都从相同范围均匀选点，且动量更新对目标分布可逆，两个比值都为 1，这时只需检查候选是否满足路径定义。这个结论来自上面的约分，不能先假定所有 shooting 都只需要检查两端。
@@ -402,7 +402,7 @@ R=&\ \chi(\omega')
 p(p_{i\alpha}\mid\mathbf R)=
 \frac{1}{\sqrt{2\pi m_i k_{\rm B}T}}
 \exp\left[-\frac{p_{i\alpha}^2}{2m_i k_{\rm B}T}\right].
-\tag{26}
+\qquad\text{(26)}
 ```
 
 速度的标准差是 $`\sqrt{k_{\rm B}T/m_i}`$。温度相同，H 的典型速度约为 Pb 的 $\sqrt{207/1}\approx14.4$ 倍。给所有元素使用同一个速度标准差会破坏这个关系。
@@ -414,7 +414,7 @@ p(p_{i\alpha}\mid\mathbf R)=
 ```math
 \mathbf p'=\sqrt{1-\lambda^2}\,\mathbf p+\lambda\boldsymbol\xi,
 \quad 0\le\lambda\le1.
-\tag{27}
+\qquad\text{(27)}
 ```
 
 例如 $\lambda=0.6$ 时保留系数为 0.8。若原动量和新噪声的方差均为 $`mk_{\rm B}T`$，新动量的方差为 $`(0.8^2+0.6^2)mk_{\rm B}T`$，保持不变。原、新动量的联合高斯分布在交换它们时不变，因此这个更新还满足对应的可逆性。
@@ -423,7 +423,7 @@ p(p_{i\alpha}\mid\mathbf R)=
 
 ```math
 a_{\rm mom}=\min[1,\exp(-\beta\Delta K)] .
-\tag{28}
+\qquad\text{(28)}
 ```
 
 例如动能增加 0.05 eV，300 K 下接受率约 0.145。若另有路径选择因子，应按式（25）合并，或把动量更新先独立做成可逆核。
@@ -479,7 +479,7 @@ counts[current] += 1
 ```math
 d_{\rm TV}=\frac12\sum_\omega
 |\widehat\Pi(\omega)-\Pi(\omega)|.
-\tag{29}
+\qquad\text{(29)}
 ```
 
 一列为 (0.6,0.4)，另一列为 (0.5,0.5)，差别为 0.1。乘 1/2 是因为移走的一份概率还会出现在另一格。本例得到约 0.015，接受比例约 0.063，其中还包含恰好生成原序列的提议。可以尝试只在接受后计数，或者不反转过去的顺序，看哪些检查会失败。用同一个随机种子，前者的总变差约为 0.067，后者约为 0.19，都会超过程序末尾设定的 0.035。
@@ -491,7 +491,7 @@ d_{\rm TV}=\frac12\sum_\omega
 ```math
 \frac{p(j'\mid\omega')}{p(j\mid\omega)}
 =\frac{1/m'}{1/m}=\frac{m}{m'} .
-\tag{30}
+\qquad\text{(30)}
 ```
 
 从 50 个内部点的路径提议到 100 个内部点的路径，这一项为 1/2。漏掉它的后果见第 5.5 节。若从头尾也可抽取，计数规则就会不同。该式只说明**选点这一项**，完整的可变长度算法还要检查停止条件、路径系综、逆向生成和是否包含辅助变量。
@@ -500,7 +500,7 @@ d_{\rm TV}=\frac12\sum_\omega
 
 ```math
 p(j\mid\omega)=\frac{w_j}{\sum_{i\in\omega}w_i}.
-\tag{31}
+\qquad\text{(31)}
 ```
 
 假设射击点权重保持 1，旧路径所有点的权重和为 2，新路径为 8，逆向与正向的选点概率比为 1/4。只保留最接近零的一帧还可能让某些逆提议完全消失。定向挑选适合找候选路径，若要求无偏路径比例，就要把规则写进提议概率。
@@ -568,7 +568,7 @@ trial = reverse(past) + [(x, y, p, q)] + future    # 倒序、动量再反号，
 
 ```math
 q_B(x)=\Pr_x(\tau_B<\tau_A).
-\tag{32}
+\qquad\text{(32)}
 ```
 
 如果 $x$ 包含所有坐标、动量和积分器状态，动力学又完全确定，那么给定 $x$ 后未来已经确定。对能到达边界的状态，结果通常就是 0 或 1。实际常说的“一个结构有 50% 概率去 B”，往往指只固定位置，对动量及其他未固定量做条件平均，
@@ -576,7 +576,7 @@ q_B(x)=\Pr_x(\tau_B<\tau_A).
 ```math
 p_B(\mathbf R)=\int d\mathbf p\,\rho(\mathbf p\mid\mathbf R)
 q_B(\mathbf R,\mathbf p).
-\tag{33}
+\qquad\text{(33)}
 ```
 
 若还有晶胞等变量，应说明哪些固定，哪些重新采样。对于随机动力学，还要平均未来噪声。两次用相同位置和速度，在完全相同的确定性设置下重复运行，并不会产生两次独立试验。
@@ -587,7 +587,7 @@ q_B(\mathbf R,\mathbf p).
 
 ```math
 q_i=\sum_jP_{ij}q_j,\quad i\notin A\cup B,\qquad q_A=0,\ q_B=1.
-\tag{34}
+\qquad\text{(34)}
 ```
 
 代入式（10）， $`q_1=0.2\times0+0.6q_1+0.2\times1`$，于是 $`q_1=0.5`$。如果中间一行改为 (0.1,0.6,0.3)，得到 $`q_1=0.75`$。几何上它始终在中间，动力学上却更容易去 B。
@@ -596,7 +596,7 @@ q_i=\sum_jP_{ij}q_j,\quad i\notin A\cup B,\qquad q_A=0,\ q_B=1.
 
 ```math
 (\mathbb I-P_{II})\mathbf q_I=P_{IB}\mathbf 1 .
-\tag{35}
+\qquad\text{(35)}
 ```
 
 右端将一步进入任意 B 状态的概率加起来。只要从内部最终以概率 1 到达 A 或 B，有限状态下这个线性问题有唯一解。若存在一个永远走不出去的第三个盆地，要先重新规定问题。
@@ -607,7 +607,7 @@ q_i=\sum_jP_{ij}q_j,\quad i\notin A\cup B,\qquad q_A=0,\ q_B=1.
 
 ```math
 dr=-\mathcal D\beta F'(r)dt+\sqrt{2\mathcal D}\,dW .
-\tag{36}
+\qquad\text{(36)}
 ```
 
 $dW$ 是均值为 0、方差为 $dt$ 的随机增量。例如把时间间隔减为四分之一，随机位移的标准差减为一半。过阻尼近似意味着动量已迅速松弛，可直接用位置描述慢运动。
@@ -616,7 +616,7 @@ $dW$ 是均值为 0、方差为 $dt$ 的随机增量。例如把时间间隔减�
 
 ```math
 0=q'(r)\mathbb E[dr]+\frac12q''(r)\mathbb E[(dr)^2]+o(dt).
-\tag{37}
+\qquad\text{(37)}
 ```
 
 利用 $\mathbb E[dr]=-\mathcal D\beta F'dt$ 和 $\mathbb E[(dr)^2]=2\mathcal Ddt+o(dt)$，约去公共因子，
@@ -624,7 +624,7 @@ $dW$ 是均值为 0、方差为 $dt$ 的随机增量。例如把时间间隔减�
 ```math
 q''-\beta F'q'=0,\qquad
 \frac{d}{dr}\left(e^{-\beta F}q'\right)=0 .
-\tag{38}
+\qquad\text{(38)}
 ```
 
 于是 $q'=Ce^{\beta F}$。在 $`r_A,r_B`$ 处分别取 0 和 1，积分得
@@ -632,7 +632,7 @@ q''-\beta F'q'=0,\qquad
 ```math
 q(r)=\frac{\int_{r_A}^{r}e^{\beta F(u)}du}
 {\int_{r_A}^{r_B}e^{\beta F(u)}du}.
-\tag{39}
+\qquad\text{(39)}
 ```
 
 注意指数前面取正号。平衡分布中高自由能区域很少被访问，而决定承诺概率快速变化的恰恰可能是这一段。对称双阱有 $q(0)=1/2$。如果左边的高自由能区域宽、右边窄，使积分达到一半的位置会偏向左边。若考虑满足相应平衡分布的位置依赖扩散，在 Smoluchowski 形式下被积函数还会出现 $1/\mathcal D(u)$。
@@ -646,14 +646,14 @@ q(r)=\frac{\int_{r_A}^{r}e^{\beta F(u)}du}
 ```math
 \hat p_B=b/n,\qquad
 {\rm SE}(\hat p_B)\simeq\sqrt{\hat p_B(1-\hat p_B)/n}.
-\tag{40}
+\qquad\text{(40)}
 ```
 
 当 $b=0$ 或 $b=n$ 时，直接代入会得到零误差，显然不合理。小样本时可以使用 Wilson 区间。其思路是从 $|\hat p-p|\le z\sqrt{p(1-p)/n}$ 出发，两边平方整理成关于未知 $p$ 的二次不等式，
 
 ```math
 (n+z^2)p^2-(2n\hat p+z^2)p+n\hat p^2\le0 .
-\tag{41}
+\qquad\text{(41)}
 ```
 
 解出两个根，得到
@@ -661,7 +661,7 @@ q(r)=\frac{\int_{r_A}^{r}e^{\beta F(u)}du}
 ```math
 p_\pm=\frac{\hat p+z^2/(2n)\ \pm
  z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}.
-\tag{42}
+\qquad\text{(42)}
 ```
 
 近似 95% 区间取 $z=1.96$。
@@ -689,7 +689,7 @@ p_\pm=\frac{\hat p+z^2/(2n)\ \pm
 
 ```math
 P_{AB\ {\rm or}\ BA}=2p(1-p).
-\tag{43}
+\qquad\text{(43)}
 ```
 
 当 $p=0.5$ 时，该概率为 0.5。若只接受一个时间方向，则为 0.25。当 $p=0.1$ 或 0.9 时，无方向成功率都为 0.18，无法区分靠近哪一个盆地。
@@ -717,7 +717,7 @@ FFCCCC   1–2 和 2–3 形成相邻共面
 ```math
 n_F=\sum_{i=1}^{6}f_i,\qquad
 n_{\rm adj}=\sum_{i=1}^{6}f_i f_{i+1},\qquad f_7=f_1.
-\tag{44}
+\qquad\text{(44)}
 ```
 
 三个连续面会有两组相邻面，所以 $`n_{\rm adj}`$ 不是面本身的个数。若体系更大、层间有许多 Pb，可以构建以 Pb 周期像为顶点、共享面为边的图，并区分一条链、一处分叉和不同取向的多个小团簇。
@@ -730,7 +730,7 @@ n_{\rm adj}=\sum_{i=1}^{6}f_i f_{i+1},\qquad f_7=f_1.
 b_{ab}=\sum_{i,\mathbf n}
 \mathbf 1[\lVert\mathbf R_i+\mathbf h\mathbf n-\mathbf R_a\rVert<r_c]\,
 \mathbf 1[\lVert\mathbf R_i+\mathbf h\mathbf n-\mathbf R_b\rVert<r_c].
-\tag{45}
+\qquad\text{(45)}
 ```
 
 求和中只需保留可能落入截断内的像。单个 Pb 的配位数只需要其中一条距离条件。一个 Pb 可以有六个近邻，却只与该层的另一个 Pb 共享三个 I。
@@ -848,7 +848,7 @@ t = np.concatenate([-t_bwd[:0:-1], t_fwd])
 ```math
 k_{AB}=\Phi_{A,0}
 \prod_{i=0}^{n-1}P(\lambda_{i+1}\mid\lambda_i,A).
-\tag{46}
+\qquad\text{(46)}
 ```
 
 $`\Phi_{A,0}`$ 是相对于 A 历史集合归一的首次有效向外通量。各条件概率指从 A 出发并已到达当前界面的轨迹，在回到 A 前再到达下一界面的概率。必须保留正确的到达历史，不能把每个界面独立放置的一批平衡构型直接代入。
@@ -861,7 +861,7 @@ $`\Phi_{A,0}`$ 是相对于 A 历史集合归一的首次有效向外通量。�
 
 ```math
 N_{\rm eff}\simeq\frac{N}{1+2\sum_{\ell\ge1}\rho_Y(\ell)}.
-\tag{47}
+\qquad\text{(47)}
 ```
 
 例如近似有 $`\rho_Y(\ell)=0.8^\ell`$，几何级数和为 4，900 次 Monte Carlo 记录对这个量只相当于约 100 个独立样本。真实数据不能把自相关的噪声尾一直加下去，应采用合理截断或分块检查。不同观测量的相关时间还会不同。
