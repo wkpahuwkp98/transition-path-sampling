@@ -728,8 +728,8 @@ n_{\rm adj}=\sum_{i=1}^{6}f_i f_{i+1},\qquad f_7=f_1.
 
 ```math
 b_{ab}=\sum_{i,\mathbf n}
-\mathbf 1[\lVert\mathbf R_i+\mathbf h\mathbf n-\mathbf R_a\rVert<r_c]\,
-\mathbf 1[\lVert\mathbf R_i+\mathbf h\mathbf n-\mathbf R_b\rVert<r_c].
+\mathbf 1[\lVert\mathbf R_i+\mathbf h\mathbf n-\mathbf R_a\rVert\lt r_c]\,
+\mathbf 1[\lVert\mathbf R_i+\mathbf h\mathbf n-\mathbf R_b\rVert\lt r_c].
 \qquad\text{(45)}
 ```
 
